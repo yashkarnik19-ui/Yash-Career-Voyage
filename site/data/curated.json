@@ -1,0 +1,65 @@
+{
+  "_note": "Hand-written content. The CV sync never touches this file. Anything with \"todo\" shows as 'coming soon' on the site.",
+  "siteName": "Dead Reckoning",
+  "tagline": "I read the currents in the data, then set the product's course",
+  "target": "heading into Product (APM / PM)",
+  "lead": "3+ years across logistics, travel and e-commerce, taking products from PRD to production and tying every decision to a number.",
+  "linkedin": "https://www.linkedin.com/in/yashkarnik/",
+
+  "ports": ["Gurgaon", "Pune", "Mumbai", "Guildford", "London"],
+  "currentPort": "Gurgaon",
+  "nextPorts": "Mumbai · Pune · Bangalore · international",
+
+  "glance": [
+    {"n": "₹25 Lakh", "l": "Unbilled revenue recovered", "w": "Built a weekly revenue tracker and a Claude AI early-warning workflow that flags shipments before they slip through billing.", "co": "Hexalog"},
+    {"n": "+17%", "l": "Q4 profitability", "w": "Root-cause analysis isolated loss-making airlines on a ₹180 Cr P&L, turning a margin leak into a pricing decision.", "co": "Yatra"},
+    {"n": "+40%", "l": "CTR on new search page", "w": "A/B tests and UAT across iOS, Android and web, shipped zero-defect within 3 weeks of the PRD.", "co": "Yatra"},
+    {"n": "T+30 → T+15", "l": "Month-end close, halved", "w": "Shipment-level P&L and unit economics across ₹10 Cr+ monthly revenue gave leadership numbers twice as fast.", "co": "Hexalog"},
+    {"n": "+25–30%", "l": "Revenue from repricing", "w": "Variance analysis led to repricing 5 clients and launching a Peak Season Surcharge with Sales.", "co": "Hexalog"},
+    {"n": "~17%", "l": "Revenue gap surfaced in plan", "w": "Segmented 212 clients for AOP 2027 and presented the missing revenue to leadership before the year began.", "co": "Hexalog"},
+    {"n": "14", "l": "Active users of HexaBoards", "w": "Owned the roadmap of an AI analytics product built with a team of 5, now part of leadership's team meetings.", "co": "Hexalog"},
+    {"n": "−40%", "l": "Reporting turnaround", "w": "Redesigned SQL ETL pipelines and automated supplier data cleansing, cutting manual errors by 60%.", "co": "Rarewaves UK"},
+    {"n": "+30%", "l": "Customer satisfaction", "w": "Queue prioritisation halved average wait times across 100+ daily customer interactions.", "co": "Post Office Ltd."}
+  ],
+
+  "toolkit": [
+    {"tag": "Discovery", "h": "Finding the real problem", "p": "Segmented 212 clients for AOP 2027 and found ~17% of revenue missing from plan."},
+    {"tag": "Roadmapping", "h": "Owning what ships next", "p": "Own the HexaBoards roadmap for 4 founders and 6 department heads."},
+    {"tag": "Experimentation", "h": "Testing before committing", "p": "Ran A/B tests and UAT across iOS, Android and web for a 40% CTR lift."},
+    {"tag": "Requirements", "h": "Specs engineers can build from", "p": "Wrote the BRD and ran UAT for ERP billing automation, taken to go-live."},
+    {"tag": "Metrics", "h": "Defining success in numbers", "p": "Built unit economics at shipment level so pricing decisions had a baseline."},
+    {"tag": "Stakeholders", "h": "Aligning Sales, Finance, Product", "p": "Repriced 5 clients and launched a Peak Season Surcharge with Sales (+25–30%)."}
+  ],
+
+  "caseStudy": {
+    "title": "HexaBoards",
+    "sub": "An AI analytics product for leadership, from idea to something used in weekly meetings.",
+    "steps": [
+      {"label": "Problem", "todo": "What leadership couldn't see before"},
+      {"label": "What I found", "todo": "Discovery and user interviews"},
+      {"label": "Decisions", "text": "Scoped 5 dashboards, an AI assistant and an MCP server with a team of 5."},
+      {"label": "Outcome", "text": "14 active viewers. Embedded in internal team meetings for leadership visibility."}
+    ],
+    "screens": [
+      {"todo": "Screen 1"},
+      {"todo": "Screen 2"},
+      {"todo": "Screen 3"},
+      {"todo": "Screen 4"}
+    ]
+  },
+
+  "sideDives": [
+    {"kind": "Fintech · Middle office", "name": "Trade Reconciliation & Risk Dashboard", "text": "Finds price, quantity and currency breaks across 3,000+ tickers and ranks them by Value at Risk.", "tools": ["Python", "Streamlit", "R"]},
+    {"kind": "Public health", "name": "COVID-19 Analysis", "todo": "Question, approach, finding", "tools": []},
+    {"kind": "Streaming · Subscribers", "name": "Netflix Userbase", "todo": "Question, approach, finding", "tools": ["R"]},
+    {"kind": "Music · Top 1000 tracks", "name": "Spotify Analysis", "todo": "Question, approach, finding", "tools": ["R", "R Markdown"]}
+  ],
+
+  "certifications": [
+    {"name": "Google Analytics Certification", "issuer": "Google", "issued": "Jan 2026", "expires": "Jan 2027",
+     "image": "https://artifacts.credential.net/4q3sle7t/certificate/00181d8748768cd15b1320bafbe61af7/medium.png"}
+  ],
+  "achievements": [
+    {"todo": "Other achievements"}
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "name": "Yash Karnik",
+  "headline": "Business Finance Analyst | Product & Analytics",
+  "contact": {
+    "linkedin": "www.linkedin.com/in/yashkarnik/"
+  },
+  "summary": "Product-minded Business Finance Analyst with 3+ years in logistics, travel and e-commerce: recovered ₹25 lakh in unbilled revenue, lifted Q4 profitability 17% on a ₹180 Cr P&L and owns ₹10 Cr+ monthly revenue. Takes AI products from PRD to production through roadmapping, BRD/FRD, metric definition, A/B testing and stakeholder management.",
+  "experience": [
+    {
+      "title": "Business Finance Analyst",
+      "company": "Hexalog",
+      "dates": "July 2026 – Present",
+      "location": "Gurgaon, India",
+      "bullets": [
+        "Owned the roadmap and led 5 to build HexaBoards, an AI analytics product used by 4 founders and 6 dept heads.",
+        "Built shipment-level P&L and unit economics for ₹10 Cr+ monthly revenue, cutting close from T+30 to T+15.",
+        "Built and presented AOP 2027 to leadership, segmenting 212 clients and surfacing ~17% of revenue missing from plan.",
+        "Used variance analysis to reprice 5 clients and launch a Peak Season Surcharge with Sales, lifting revenue 25–30%.",
+        "Built a Weekly Revenue Tracker and Claude AI early-warning workflow, recovering ₹25 lakh unbilled revenue.",
+        "Wrote the BRD and ran UAT for ERP billing automation and missing-shipment alerts, both taken to go-live."
+      ]
+    },
+    {
+      "title": "Business Analyst",
+      "company": "Yatra Online Ltd.",
+      "dates": "July 2025 – July 2026",
+      "location": "Gurgaon, India",
+      "bullets": [
+        "Drove a 40% uplift in CTR through UAT and A/B testing for a new search and review page across iOS, Android, and web platforms, delivering zero-defect deployment within 3 weeks from PRD to production.",
+        "Performed root cause analysis to isolate loss making airlines driving a 17% increase in Q4 profitability for a ₹180 cr P&L.",
+        "Partnered with Growth, Marketing, and Product teams to build and automate a Cohort and RFM segmentation model using Pandas, driving a 3x increase in promo code redemption rates tracked via Google Analytics within 2 months.",
+        "Achieved a 25% increase in monthly web traffic through k-means clustering on large scale customer behavioural datasets.",
+        "Applied predictive trend forecasting on flight ticket pricing using Python, driving 15% revenue growth in Q3."
+      ]
+    },
+    {
+      "title": "Supply Chain Data Analyst",
+      "company": "Rarewaves UK",
+      "dates": "July 2024 – July 2025",
+      "location": "London, United Kingdom",
+      "bullets": [
+        "Redesigned SQL-based ETL pipelines on cross functional datasets, reducing reporting turnaround time by 40%.",
+        "Built 4 Power Query automation workflows to cleanse and standardize supplier datasets, cutting manual errors by 60%.",
+        "Designed Excel dashboards to track and visualise supplier KPIs across 10+ accounts achieving 98% lead time compliance.",
+        "Onboarded 5 new suppliers and 50,000+ products through implementing a financial forecasting model using Python."
+      ]
+    },
+    {
+      "title": "Sales Analyst",
+      "company": "Post Office Ltd.",
+      "dates": "April 2022 – December 2023",
+      "location": "Guildford, United Kingdom",
+      "bullets": [
+        "Leveraged Microsoft Dynamics 365 Sales to manage 100+ daily customer interactions exceeding reporting KPIs by 25%.",
+        "Applied queue prioritisation technique to cut average customer wait times by 50% driving a 30% uplift in CSAT scores."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "HexaBoards",
+      "role": "Product Lead",
+      "tools": "Claude Code, MCP Server",
+      "org": "Hexalog",
+      "bullets": [
+        "Scoped and shipped 5 dashboards, an AI assistant and an MCP server in Claude Code with a team of 5.",
+        "Drove adoption to 14 active viewers and embedded it in internal team meetings for leadership visibility."
+      ]
+    },
+    {
+      "name": "Investment Reconciliation Dashboard",
+      "role": "Role",
+      "tools": "Tools",
+      "org": "Company",
+      "bullets": []
+    }
+  ],
+  "education": [
+    {
+      "degree": "MSc Business Analytics",
+      "institution": "University of Surrey, United Kingdom",
+      "dates": "January 2022 - January 2023",
+      "bullets": [
+        "Modules: Machine Learning and Visualisations, Supply Chain Analytics, Statistics & Econometrics III",
+        "Dissertation: Donor Support vs. Sustainable Goals in Sub-Saharan Africa's Artisanal Mining (Distinction)"
+      ]
+    },
+    {
+      "degree": "Bachelor of Business Administration (Information Technology)",
+      "institution": "Symbiosis International University, India",
+      "dates": "July 2017 – July 2020",
+      "bullets": [
+        "Dissertation: Book Swap (Distinction)"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Analytics & Programming",
+      "items": [
+        "Python",
+        "SQL",
+        "Excel (Advanced)",
+        "Alteryx",
+        "R Programming",
+        "HTML"
+      ]
+    },
+    {
+      "group": "BI & Visualisation",
+      "items": [
+        "Power BI",
+        "Tableau",
+        "Looker Studio",
+        "Dashboard Design",
+        "Google Analytics (GA4)"
+      ]
+    },
+    {
+      "group": "Data Science & Modelling",
+      "items": [
+        "Predictive Analytics",
+        "Segmentation",
+        "Funnel Analysis",
+        "RFM",
+        "Cohort Analysis",
+        "A/B Testing"
+      ]
+    },
+    {
+      "group": "AI & LLM Tools",
+      "items": [
+        "ChatGPT",
+        "Claude Code",
+        "Gemini",
+        "GitHub Copilot",
+        "Cursor",
+        "Prompt Engineering",
+        "AI assisted Workflow Automation"
+      ]
+    },
+    {
+      "group": "Business Analysis & Product",
+      "items": [
+        "Requirement Definition",
+        "BRD/FRD",
+        "Functional Specifications",
+        "UAT",
+        "Metric Definition",
+        "Roadmapping",
+        "MCP Servers",
+        "Jira",
+        "Confluence"
+      ]
+    },
+    {
+      "group": "Enterprise Systems & CRM",
+      "items": [
+        "Microsoft Dynamics 365",
+        "SAP S/4HANA",
+        "ServiceNow"
+      ]
+    }
+  ],
+  "meta": {
+    "updated": "2026-12-05",
+    "source": "Yash_Karnik_CV_Product.docx",
+    "pdf": null,
+    "ats_score": 79
+  }
+}

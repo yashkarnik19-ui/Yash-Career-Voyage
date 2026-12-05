@@ -1,0 +1,40 @@
+# Your "Update CV" button: Actions tab → Update CV → Run workflow.
+# Reads the CV in cv-inbox/, then opens a pull request with a review report.
+# Nothing goes live until you merge that pull request.
+name: Update CV
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read the CV and build the review report
+        run: |
+          pip install -q -r scripts/requirements.txt
+          python scripts/update_cv.py --report "$RUNNER_TEMP/review.md"
+          cat "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open (or refresh) the approval pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: cv-update
+          delete-branch: true
+          commit-message: "CV update from cv-inbox"
+          title: "CV update: review & approve"
+          body-path: ${{ runner.temp }}/review.md
+          add-paths: |
+            cv/**
+            cv-inbox/**
+            site/data/cv.json

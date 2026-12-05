@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead Reckoning · Yash Karnik</title>
+<meta name="description" content="Yash Karnik: Business Finance Analyst heading into Product (APM / PM). Impact, case studies and projects.">
+<meta property="og:title" content="Dead Reckoning · Yash Karnik">
+<meta property="og:description" content="Business Finance Analyst heading into Product. Impact, case studies and projects.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- depth rail; the diver is the visitor -->
+<nav class="rail" aria-label="Depth">
+  <div class="line"></div>
+  <button class="pt" data-go="surface"><i></i><span>Surface</span></button>
+  <button class="pt" data-go="snorkel"><i></i><span>Snorkel</span></button>
+  <button class="pt" data-go="deep"><i></i><span>Deep Dive</span></button>
+  <div class="diver" aria-hidden="true">
+    <span class="bubble"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+    <svg viewBox="0 0 48 48" width="100%">
+      <path d="M6 30 L1 25 L3 34 Z" fill="#f3e6cf"/>
+      <path d="M8 30 L18 28" stroke="#ff7a59" stroke-width="4" stroke-linecap="round"/>
+      <rect x="18" y="19" width="13" height="5" rx="2.5" fill="#f3e6cf" stroke="#0b2233" stroke-width="1"/>
+      <path d="M17 28 Q26 22 34 26" stroke="#ff7a59" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M30 26 L38 31" stroke="#ff7a59" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="38" cy="24" r="5" fill="#0b2233"/>
+      <rect x="39" y="21.5" width="5" height="4" rx="1.5" fill="#9fd3dc" stroke="#ff7a59" stroke-width="1"/>
+    </svg>
+  </div>
+</nav>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><span data-k="siteName">Dead Reckoning</span><small><span data-k="name"></span> · <span data-k="workingTitle"></span></small></div>
+    <div class="cta">
+      <a class="btn ghost" data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn primary" data-cv hidden>⬇ CV (PDF)</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ SURFACE ============ -->
+<div id="surface" data-zone>
+  <div class="wrap hero">
+    <div class="eyebrow" data-k="tagline"></div>
+    <h1 data-k="name"></h1>
+    <div class="title"><span data-k="workingTitle"></span> · <span data-k="target"></span></div>
+    <p class="lead" data-k="lead"></p>
+    <div class="cta">
+      <a class="btn primary" data-cv hidden>⬇ Download CV (PDF)</a>
+      <a class="btn ghost" data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+
+    <div class="route">
+      <h3>Voyage locations</h3>
+      <div class="ports" id="ports"></div>
+      <div class="sea">
+        <div class="whale" aria-hidden="true">
+          <svg width="60" height="34" viewBox="0 0 60 34">
+            <g class="spout"><path d="M44 10 Q42 4 39 2 M44 10 Q44 3 44 0 M44 10 Q46 4 49 2" stroke="#2b7a8c" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>
+            <path d="M8 18 L1 11 L3 20 L1 28 Z" fill="#0f3b52"/>
+            <path d="M6 20 Q14 10 34 11 Q54 12 56 22 Q55 30 40 30 L16 29 Q8 27 6 20 Z" fill="#0f3b52"/>
+            <path d="M18 28 Q34 32 50 26 Q46 30 38 31 L20 30 Z" fill="#9fd3dc"/>
+            <path d="M30 26 L26 32 L33 28 Z" fill="#0f3b52"/>
+            <circle cx="48" cy="19" r="1.6" fill="#fff"/>
+          </svg>
+        </div>
+        <span class="from">Departed <span data-k="currentPort"></span></span>
+        <span class="to">In transit to next port<br><b data-k="nextPorts"></b></span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="zone-label">Surface · 0 m</div>
+      <div class="sec-head"><h2>At a glance</h2></div>
+      <div class="grid g3" id="glance"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SNORKEL ============ -->
+<div id="snorkel" data-zone>
+  <section>
+    <div class="wrap">
+      <div class="zone-label">Snorkel · 10 m</div>
+      <div class="sec-head"><h2>Product toolkit</h2></div>
+      <p class="sub">The PM skills, each backed by something I've actually done as an analyst.</p>
+      <div class="grid g3" id="toolkit"></div>
+    </div>
+  </section>
+
+  <section class="on-dark" id="log-sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Voyage log</h2><span class="gauge">20 m</span></div>
+      <p class="sub">Tap any card to open it.</p>
+      <div class="log" id="log"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ DEEP DIVE ============ -->
+<div id="deep" data-zone>
+  <section class="on-dark">
+    <div class="wrap">
+      <div class="zone-label">Deep Dive · 50 m</div>
+      <div class="sec-head"><h2>Case study: <span id="case-title"></span></h2></div>
+      <p class="sub" id="case-sub"></p>
+      <div class="case" id="case"></div>
+      <div class="case-cta"><button class="btn sand" id="openVoyage">🧭 Voyage details: view screens</button></div>
+    </div>
+  </section>
+
+  <section class="on-dark">
+    <div class="wrap">
+      <div class="sec-head"><h2>Side dives</h2><span class="gauge">80 m</span></div>
+      <p class="sub">Personal projects.</p>
+      <div class="grid g2" id="dives"></div>
+    </div>
+  </section>
+
+  <section class="on-dark">
+    <div class="wrap">
+      <div class="sec-head"><h2>Charts &amp; instruments</h2><span class="gauge">100 m</span></div>
+      <div class="grid g3">
+        <div class="card inst"><h3>Education</h3><div id="edu"></div></div>
+        <div class="card inst"><h3>Certifications &amp; achievements</h3><div id="certs"></div></div>
+        <div class="card inst"><h3>Tools</h3><div id="skills"></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2 style="color:#fff">Seen enough to talk?</h2>
+    <div class="cta">
+      <a class="btn primary" style="background:var(--coral)" data-cv hidden>⬇ Download CV (PDF)</a>
+      <a class="btn ghost" data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <small>CV last synced: <span data-k="updated"></span></small>
+  </div>
+</footer>
+
+<dialog id="voyage">
+  <div class="dlg-head"><h3>Voyage details · <span id="dlg-title"></span></h3><button class="x" aria-label="Close">×</button></div>
+  <div class="slides" id="slides">
+    <button class="nav prev" aria-label="Previous">‹</button>
+    <button class="nav next" aria-label="Next">›</button>
+  </div>
+  <div class="dots"></div>
+</dialog>
+
+<noscript><p style="text-align:center;padding:20px">This page needs JavaScript. You can still reach me on <a href="https://www.linkedin.com/in/yashkarnik/">LinkedIn</a>.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
