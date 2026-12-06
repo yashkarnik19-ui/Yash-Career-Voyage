@@ -182,13 +182,27 @@
       "expires": "Jan 2027",
       "image": "https://artifacts.credential.net/4q3sle7t/certificate/00181d8748768cd15b1320bafbe61af7/medium.png",
       "id": "173099650"
-    }
-  ],
-  "achievements": [
+    },
     {
-      "todo": "Other achievements"
+      "name": "Analysis for Business Systems",
+      "issuer": "University of Minnesota · Coursera",
+      "issued": "2020",
+      "image": "assets/certs/analysis-business-systems.jpg"
+    },
+    {
+      "name": "gnuNify '19",
+      "issuer": "SICSR · Certificate of participation",
+      "issued": "Feb 2019",
+      "image": "assets/certs/gnunify-2019.jpg"
+    },
+    {
+      "name": "Certificate of Merit, Mood Indigo 2017",
+      "issuer": "IIT Bombay · Contingent Leader",
+      "issued": "2017",
+      "image": "assets/certs/mood-indigo-2017.jpg"
     }
   ],
+  "achievements": [],
   "experience": "4 years 04 months",
   "email": "yashkarnik19@gmail.com",
   "ports": [

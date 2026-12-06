@@ -171,7 +171,7 @@ section{padding:34px 0}
 .inst p{margin:0 0 10px;font-size:14px}
 .inst .grp{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin:10px 0 5px}
 .cert{display:flex;gap:12px;align-items:center;text-decoration:none;margin-bottom:10px}
-.cert img{width:72px;height:auto;border-radius:6px;border:1px solid var(--line);flex:none;background:#fff}
+.cert img{width:72px;height:54px;object-fit:contain;border-radius:6px;border:1px solid var(--line);flex:none;background:#fff}
 .cert small{display:block;color:var(--ink-soft);font-size:12px}
 
 /* carousel modal */
