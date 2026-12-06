@@ -1,4 +1,4 @@
-"""Rule-based CV sync for Dead Reckoning.
+"""Rule-based CV sync for Yash's Career Voyage.
 
 Reads the CV (.docx) and its PDF, writes site/data/cv.json, and writes a review
 report (what changed, ATS score, PDF check, items it could not parse).

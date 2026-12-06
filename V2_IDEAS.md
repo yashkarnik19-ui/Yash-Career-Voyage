@@ -1,4 +1,4 @@
-# Dead Reckoning: version 2 ideas
+# Yash's Career Voyage: version 2 ideas
 
 Parked items to pick up after version 1 is live. The site shows "Coming soon" wherever one of these is still open.
 

@@ -1,4 +1,4 @@
-# Dead Reckoning
+# Yash's Career Voyage
 
 An interactive CV for Yash Karnik. Visitors dive from **Surface** (30 seconds) to **Snorkel** (3 minutes) to **Deep Dive** (everything).
 
