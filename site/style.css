@@ -44,7 +44,14 @@ a{color:inherit}
 @keyframes rise{0%{top:4px;opacity:0}15%{opacity:1}100%{top:-34px;opacity:0}}
 
 /* hero */
-.hero{padding-top:52px;padding-bottom:28px}
+.hero{padding-top:52px;padding-bottom:28px;position:relative}
+/* portrait, top right of the hero, wearing a small captain's cap */
+.portrait{position:absolute;top:58px;right:24px;width:132px;height:132px;margin:0}
+.portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 10px 28px #0f3b5226}
+.portrait .cap{position:absolute;width:66%;left:15%;top:-6%;transform:rotate(-7deg);filter:drop-shadow(0 3px 4px #0b223340);transition:transform .35s ease}
+.portrait:hover .cap{transform:rotate(-12deg) translateY(-3px)}
+@media (max-width:900px){.portrait{width:104px;height:104px;top:56px;right:18px}}
+@media (max-width:560px){.portrait{width:76px;height:76px;top:60px;right:14px}.hero .eyebrow{padding-right:90px}}
 .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);font-weight:600}
 .hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;margin:10px 0 4px;font-weight:800;letter-spacing:-.03em}
 .title{font-size:18px;font-weight:600;color:var(--deep);margin-bottom:12px}

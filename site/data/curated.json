@@ -4,16 +4,16 @@
   "tagline": "I sound the depths of the data before charting a product's course",
   "lead": "Across logistics, travel and e-commerce, taking products from PRD to production and tying every decision to a number.",
   "linkedin": "https://www.linkedin.com/in/yashkarnik/",
-  "nextPorts": "Open waters · ready to relocate",
+  "nextPorts": "Open to conversations",
   "glance": [
     {
       "n": "₹25 Lakh",
       "l": "Unbilled revenue recovered",
-      "w": "A weekly revenue tracker and an AI early-warning workflow.",
+      "w": "A weekly revenue tracker and an AI early-warning workflow, saving 30 hours of manual checks a month.",
       "hero": true
     },
     {
-      "n": "+17%",
+      "n": "+25%",
       "l": "Q4 profitability",
       "w": "Root-cause analysis isolated loss-making airlines on a ₹180 Cr P&L.",
       "hero": true
@@ -25,9 +25,19 @@
       "hero": true
     },
     {
-      "n": "+25–30%",
-      "l": "Revenue from repricing",
-      "w": "Variance analysis led to repricing 5 clients."
+      "n": "₹10 Lakh",
+      "l": "EBITDA from repricing",
+      "w": "Variance analysis of actuals vs forecasts led to repricing 5 loss-making clients in Q2."
+    },
+    {
+      "n": "−80%",
+      "l": "Billing errors",
+      "w": "Standardised billing SOPs for the top 10 clients, worth 75% of revenue."
+    },
+    {
+      "n": "2 weeks → 3 days",
+      "l": "Invoice turnaround",
+      "w": "Automated the ERP billing workflows."
     },
     {
       "n": "T+30 → T+15",
@@ -51,7 +61,7 @@
     },
     {
       "n": "120+",
-      "l": "Employees and 4 founders on HexaBoards",
+      "l": "Employees, 4 founders and 6 department heads on HexaBoards",
       "w": "An AI analytics product now part of leadership's team meetings."
     }
   ],
@@ -84,7 +94,7 @@
     {
       "tag": "Delivery",
       "h": "From spec to adoption",
-      "p": "Led a team of 5 from idea to launch, then drove adoption to 120+ employees and 4 founders, and into leadership's meetings."
+      "p": "Led a team of 5 from idea to launch, then drove adoption to 120+ employees, 4 founders and 6 department heads, and into leadership's meetings."
     }
   ],
   "caseStudy": {
@@ -108,8 +118,8 @@
       },
       {
         "label": "Outcome",
-        "text": "Adopted by 120+ employees and 4 founders, and part of leadership's internal meetings. Five teams gained clear visibility of margins, projected margins, revenue against costs and live shipment status.",
-        "short": "Adopted by 120+ employees and 4 founders, and now part of leadership's internal meetings."
+        "text": "Adopted by 120+ employees, 4 founders and 6 department heads, and part of leadership's internal meetings. Five teams gained clear visibility of margins, projected margins, revenue against costs and live shipment status.",
+        "short": "Adopted by 120+ employees, 4 founders and 6 department heads, and now part of leadership's internal meetings."
       }
     ],
     "teams": [
@@ -204,20 +214,6 @@
           "caption": "Sol: full dashboard"
         }
       ]
-    },
-    {
-      "kind": "Music · Top 1000 tracks",
-      "name": "Spotify",
-      "todo": "Question, approach, finding",
-      "tools": [
-        "R",
-        "R Markdown"
-      ],
-      "screens": [
-        {
-          "todo": "Screen 1"
-        }
-      ]
     }
   ],
   "certifications": [
@@ -249,7 +245,7 @@
     }
   ],
   "achievements": [],
-  "experience": "4 years 04 months",
+  "experience": "4+ years",
   "email": "yashkarnik19@gmail.com",
   "ports": [
     {
@@ -285,7 +281,7 @@
   "skillGroups": [
     "Analytics & Programming",
     "BI & Visualisation",
-    "Data Science & Modelling",
+    "Business Analysis & Product",
     "AI & LLM Tools",
     "Enterprise Systems & CRM"
   ],
