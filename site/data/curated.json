@@ -9,17 +9,20 @@
     {
       "n": "₹25 Lakh",
       "l": "Unbilled revenue recovered",
-      "w": "A weekly revenue tracker and an AI early-warning workflow."
-    },
-    {
-      "n": "+40%",
-      "l": "Click-through rate",
-      "w": "A/B tested a new search page, shipped zero-defect in 3 weeks."
+      "w": "A weekly revenue tracker and an AI early-warning workflow.",
+      "hero": true
     },
     {
       "n": "+17%",
       "l": "Q4 profitability",
-      "w": "Root-cause analysis isolated loss-making airlines on a ₹180 Cr P&L."
+      "w": "Root-cause analysis isolated loss-making airlines on a ₹180 Cr P&L.",
+      "hero": true
+    },
+    {
+      "n": "+40%",
+      "l": "Click-through rate",
+      "w": "A/B tested a new search page, shipped zero-defect in 3 weeks.",
+      "hero": true
     },
     {
       "n": "+25–30%",
@@ -90,19 +93,23 @@
     "steps": [
       {
         "label": "Problem",
-        "text": "No team at Hexalog could see the numbers that mattered to it in one place. Metrics sat across Excel trackers and the ERP, so each team pieced together its own view and leadership had no single picture of the business."
+        "text": "No team at Hexalog could see the numbers that mattered to it in one place. Metrics sat across Excel trackers and the ERP, so each team pieced together its own view and leadership had no single picture of the business.",
+        "short": "No team at Hexalog could see its own numbers in one place, and leadership had no single view of the business."
       },
       {
         "label": "What I found",
-        "text": "The team's original brief, linking customer experience's Excel trackers to the ERP, was solved by another fix mid-hackathon. Going back to every department showed the shared gap was visibility, not one team's tracker."
+        "text": "The team's original brief, linking customer experience's Excel trackers to the ERP, was solved by another fix mid-hackathon. Going back to every department showed the shared gap was visibility, not one team's tracker.",
+        "short": "Our hackathon brief was solved mid-build, so I went back to every department. The real gap was visibility."
       },
       {
         "label": "Decisions",
-        "text": "Agreed every metric's logic with the people who use it before building. Shipped five team dashboards, an AI assistant on every chart that acts only with a person's approval, and an MCP server for Claude and ChatGPT."
+        "text": "Agreed every metric's logic with the people who use it before building. Shipped five team dashboards, an AI assistant on every chart that acts only with a person's approval, and an MCP server for Claude and ChatGPT.",
+        "short": "I agreed every metric with the people who use it, then shipped five team dashboards, an AI assistant and an MCP server."
       },
       {
         "label": "Outcome",
-        "text": "Adopted by 120+ employees and 4 founders, and part of leadership's internal meetings. Five teams gained clear visibility of margins, projected margins, revenue against costs and live shipment status."
+        "text": "Adopted by 120+ employees and 4 founders, and part of leadership's internal meetings. Five teams gained clear visibility of margins, projected margins, revenue against costs and live shipment status.",
+        "short": "Adopted by 120+ employees and 4 founders, and now part of leadership's internal meetings."
       }
     ],
     "teams": [
@@ -114,16 +121,46 @@
     ],
     "screens": [
       {
+        "image": "assets/case/cx-sales.jpg",
+        "caption": "A team dashboard, with the AI's summary of what changed since the last login"
+      },
+      {
         "image": "assets/case/ask-ai.webp",
         "caption": "Ask the AI assistant about any card or chart"
       },
       {
         "image": "assets/case/autonomy.png",
-        "caption": "Notice, Suggest and Draft modes"
+        "caption": "Notice, Suggest or Draft: the user chooses how much the AI does alone"
+      }
+    ],
+    "allScreens": [
+      {
+        "image": "assets/case/cx-sales.jpg",
+        "caption": "A team dashboard, with the AI's summary of what changed since the last login"
+      },
+      {
+        "image": "assets/case/customs.jpg",
+        "caption": "Customs: destination turnaround, cleared vs not yet cleared"
+      },
+      {
+        "image": "assets/case/operations.jpg",
+        "caption": "Operations: turnaround between every shipment milestone"
+      },
+      {
+        "image": "assets/case/clients-shipments.jpg",
+        "caption": "Inactive clients and shipments by status, flagged by the AI"
+      },
+      {
+        "image": "assets/case/ask-ai.webp",
+        "caption": "Ask the AI assistant about any card or chart"
+      },
+      {
+        "image": "assets/case/autonomy.png",
+        "caption": "Notice, Suggest or Draft: the user chooses how much the AI does alone"
       },
       {
         "image": "assets/case/activity.png",
-        "caption": "The Activity tab"
+        "caption": "The Activity tab: what the AI noticed, and why"
       }
     ]
   },
@@ -139,7 +176,16 @@
       ],
       "screens": [
         {
-          "todo": "Screen 1"
+          "image": "assets/dives/trade-1-overview.jpg",
+          "caption": "Executive overview: match rate, breaks and Value at Risk"
+        },
+        {
+          "image": "assets/dives/trade-2-breaks.jpg",
+          "caption": "Breakage analysis: every break with its reason"
+        },
+        {
+          "image": "assets/dives/trade-3-report.jpg",
+          "caption": "The exported reconciliation report"
         }
       ]
     },
@@ -207,16 +253,6 @@
   "email": "yashkarnik19@gmail.com",
   "ports": [
     {
-      "city": "Pune",
-      "country": "India",
-      "years": "2017 – 2020"
-    },
-    {
-      "city": "Mumbai",
-      "country": "India",
-      "years": "2020 – 2022"
-    },
-    {
       "city": "Guildford",
       "country": "United Kingdom",
       "years": "2022 – 2023"
@@ -252,5 +288,19 @@
     "Data Science & Modelling",
     "AI & LLM Tools",
     "Enterprise Systems & CRM"
-  ]
+  ],
+  "skillLogos": {
+    "Python": "python",
+    "Alteryx": "alteryx",
+    "R Programming": "r",
+    "HTML": "html5",
+    "Tableau": "tableau",
+    "Looker Studio": "looker",
+    "Google Analytics (GA4)": "googleanalytics",
+    "ChatGPT": "openai",
+    "Claude Code": "claude",
+    "Gemini": "googlegemini",
+    "GitHub Copilot": "githubcopilot",
+    "SAP S/4HANA": "sap"
+  }
 }

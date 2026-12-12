@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -59,7 +59,7 @@
     </div>
 
     <div class="route">
-      <div class="route-head"><h3>Ports of call</h3><span class="next">Next port: <b data-k="nextPorts"></b></span></div>
+      <div class="route-head"><h3>Ports of call · Voyage log</h3><span class="next">Next port: <b data-k="nextPorts"></b></span></div>
       <div class="sea">
         <div class="waves" aria-hidden="true"></div>
         <ol class="ports" id="ports"></ol>
@@ -74,6 +74,7 @@
           </svg>
         </div>
       </div>
+      <div class="drawer" id="drawer" aria-live="polite"></div>
     </div>
   </div>
 
@@ -81,7 +82,7 @@
     <div class="wrap">
       <div class="zone-label">Surface · 0 m</div>
       <div class="sec-head"><h2>At a glance</h2></div>
-      <div class="grid g3" id="glance"></div>
+      <div class="glance" id="glance"></div>
     </div>
   </section>
 </div>
@@ -94,27 +95,18 @@
       <div class="sec-head"><h2>Case study: <span id="case-title"></span></h2></div>
       <p class="sub" id="case-sub"></p>
       <div class="case" id="case"></div>
-      <div class="teams" id="case-teams"></div>
-      <h3 class="sub-head">Product toolkit</h3>
-      <div class="grid g3" id="toolkit"></div>
-      <div class="case-cta"><button class="btn sand" id="openVoyage">🧭 Voyage details: view screens</button></div>
+      <div class="car" id="caseCar"></div>
+      <div class="case-cta"><a class="btn sand" href="case-study.html">🧭 Explore further</a></div>
     </div>
   </section>
 </div>
 
 <!-- ============ DEEP DIVE ============ -->
 <div id="deep" data-zone>
-  <section class="on-dark" id="log-sec">
-    <div class="wrap">
-      <div class="zone-label">Deep Dive · 50 m</div>
-      <div class="sec-head"><h2>Voyage log</h2></div>
-      <div class="log" id="log"></div>
-    </div>
-  </section>
-
   <section class="on-dark">
     <div class="wrap">
-      <div class="sec-head"><h2>Side dives</h2><span class="gauge">80 m</span></div>
+      <div class="zone-label">Deep Dive · 50 m</div>
+      <div class="sec-head"><h2>Side dives</h2></div>
       <p class="sub">Personal projects.</p>
       <div class="grid g2" id="dives"></div>
     </div>
@@ -123,8 +115,8 @@
   <section class="on-dark">
     <div class="wrap">
       <div class="sec-head"><h2>Charts &amp; instruments</h2><span class="gauge">100 m</span></div>
-      <div class="grid g3">
-        <div class="card inst"><h3>Education</h3><div id="edu" class="inst-body"></div></div>
+      <div class="card edu-card"><h3>Education</h3><div class="edu-grid" id="edu"></div></div>
+      <div class="grid g2 inst-row">
         <div class="card inst"><h3>Certifications &amp; achievements</h3><div id="certs" class="inst-body"></div></div>
         <div class="card inst"><h3>Tools</h3><div id="skills" class="inst-body"></div></div>
       </div>

@@ -4,7 +4,11 @@ const soon = t => `<span class="soon">Coming soon</span>`;
 const $ = id => document.getElementById(id);
 
 Promise.all(["data/cv.json", "data/curated.json"].map(u => fetch(u, {cache: "no-cache"}).then(r => r.json())))
-  .then(([cv, cu]) => { render(cv, cu); initRail(); initLog(); initGallery(cu); initContact(cu.email); initWhale(); clampCards(); })
+  .then(([cv, cu]) => {
+    initGallery();
+    if (document.body.dataset.page === "case") return renderCase(cu);   // the "Explore further" sub-page
+    render(cv, cu); initRail(); initPorts(cv); initContact(cu.email); initWhale(); clampCards();
+  })
   .catch(err => console.error("Could not load site data", err));
 
 function render(cv, cu) {
@@ -22,44 +26,86 @@ function render(cv, cu) {
     }).catch(() => {});
   }
 
-  // ports of call: hand-written list in curated.json
-  $("ports").innerHTML = cu.ports.map(p => `<li class="port${p.current ? " now" : ""}"><i></i>
+  // ports of call: hand-written list in curated.json; each one opens the roles held there (from the CV)
+  $("ports").innerHTML = cu.ports.map(p => `<li class="port${p.current ? " now" : ""}">
+    <button type="button" data-port="${esc(p.city)}" aria-expanded="false" aria-controls="drawer"><i></i>
     <b>${esc(p.city)}</b><small>${esc(p.country)}</small>
-    <span>${esc(p.years) || "&nbsp;"}</span>${p.current ? `<em>Current port</em>` : ""}</li>`).join("");
+    <span>${esc(p.years) || "&nbsp;"}</span>${p.current ? `<em>Current port</em>` : ""}<u aria-hidden="true">⌄</u></button></li>`).join("");
 
-  $("glance").innerHTML = cu.glance.map(g => `<div class="card stat"><div class="n">${esc(g.n)}</div><div class="l">${esc(g.l)}</div><div class="w">${esc(g.w)}</div></div>`).join("");
-
-  $("toolkit").innerHTML = cu.toolkit.map(t => `<div class="card skill"><span class="tag">${esc(t.tag)}</span><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p></div>`).join("");
-
-  $("log").innerHTML = cv.experience.map(e => `
-    <div class="stop card" tabindex="0" role="button" aria-expanded="false">
-      <div class="head"><div><div class="role">${esc(e.title)} · ${esc(e.company)}</div><div class="meta">${esc(e.dates)} · ${esc(e.location.split(",")[0])}</div></div><span class="chev">⌄</span></div>
-      <div class="body"><div><ul>${e.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div></div>
-    </div>`).join("");
+  // at a glance: one number in the spotlight at a time, labels listed beside it
+  $("glance").innerHTML = `<div class="spot card">
+    <div class="spot-main" aria-live="polite"><div class="n"></div><div class="l"></div><div class="w"></div><div class="spot-bar"><i></i></div></div>
+    <ol class="spot-list">${cu.glance.map((g, i) => `<li><button type="button" data-i="${i}">${esc(g.l)}</button></li>`).join("")}</ol></div>`;
+  initSpotlight(cu.glance);
 
   const cs = cu.caseStudy;
   $("case-title").textContent = cs.title;
   $("case-sub").textContent = cs.sub;
-  $("case").innerHTML = cs.steps.map((s, i) => `<div class="step"><b><span>0${i + 1}</span>${esc(s.label)}</b>${s.text ? esc(s.text) : soon()}</div>`).join("");
-  $("case-teams").innerHTML = (cs.teams || []).length ? `<small>Five dashboards, one per team</small>` + cs.teams.map(t => `<span>${esc(t)}</span>`).join("") : "";
+  $("case").innerHTML = steps(cs, "short");
+  carousel($("caseCar"), cs.screens, cs.title);
 
   $("dives").innerHTML = cu.sideDives.map((d, i) => `<div class="card proj"><div class="kind">${esc(d.kind)}</div><h3>${esc(d.name)}</h3>
     <p>${d.text ? esc(d.text) : soon()}</p><div class="tools">${(d.tools || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
     ${(d.screens || []).length ? `<button class="peek" data-dive="${i}" aria-label="View ${esc(d.name)} screens">▣ Screens</button>` : ""}</div>`).join("");
+  document.querySelectorAll("[data-dive]").forEach(b => b.onclick = () => {
+    const d = cu.sideDives[b.dataset.dive]; window.openGallery(d.name, d.screens);
+  });
 
   // education: degree (years) from the CV, extra bullets from curated.json
   $("edu").innerHTML = cv.education.map(e => {
-    const y = (e.dates.match(/\d{4}/g) || []), yrs = y.length > 1 ? ` (${y[0]}–${y[y.length - 1].slice(2)})` : y[0] ? ` (${y[0]})` : "";
+    const y = (e.dates.match(/\d{4}/g) || []), yrs = y.length > 1 ? `${y[0]}–${y[y.length - 1].slice(2)}` : y[0] || "";
     const notes = Object.entries(cu.educationNotes || {}).find(([k]) => e.degree.startsWith(k))?.[1] || [];
-    return `<div class="edu"><b>${esc(e.degree)}${yrs}</b><small>${esc(e.institution.split(",")[0])}</small>
-      ${notes.length ? `<ul>${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}</div>`;
+    const grade = notes.find(n => /^grade/i.test(n)), rest = notes.filter(n => n !== grade);
+    return `<div class="edu">
+      <div class="edu-top"><span class="yr">${esc(yrs)}</span>${grade ? `<span class="grade">${esc(grade.replace(/^grade\s*[:\-–]\s*/i, ""))}</span>` : ""}</div>
+      <b>${esc(e.degree)}</b><small>${esc(e.institution.split(",")[0])}</small>
+      ${rest.length ? `<ul>${rest.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}</div>`;
   }).join("");
 
   $("certs").innerHTML = cu.certifications.map(c => `<a class="cert" href="${esc(c.image)}" target="_blank" rel="noopener">
       <img src="${esc(c.image)}" alt="${esc(c.name)} certificate" loading="lazy"><span><b>${esc(c.name)}${c.id ? ` <span class="cid">(ID ${esc(c.id)})</span>` : ""}</b><small>${esc(c.issuer)} · ${esc(c.issued)}${c.expires ? " – " + esc(c.expires) : ""}</small></span></a>`).join("")
     + cu.achievements.map(a => `<p>${a.text ? esc(a.text) : soon()}</p>`).join("");
 
-  $("skills").innerHTML = cv.skills.filter(g => !cu.skillGroups || cu.skillGroups.includes(g.group)).map(g => `<div class="grp">${esc(g.group)}</div><div class="tools">${g.items.map(i => `<span>${esc(i)}</span>`).join("")}</div>`).join("");
+  // tools: a small logo where one exists, otherwise a lettered badge
+  const logo = i => cu.skillLogos?.[i] ? `<img src="assets/logos/${esc(cu.skillLogos[i])}.svg" alt="" loading="lazy">`
+    : `<i>${esc(i.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase())}</i>`;
+  $("skills").innerHTML = cv.skills.filter(g => !cu.skillGroups || cu.skillGroups.includes(g.group)).map(g =>
+    `<div class="grp">${esc(g.group)}</div><div class="sk">${g.items.map(i => `<span>${logo(i)}${esc(i)}</span>`).join("")}</div>`).join("");
+}
+
+function steps(cs, key) {
+  return cs.steps.map((s, i) => `<div class="step"><b><span>0${i + 1}</span>${esc(s.label)}</b>${s[key] || s.text ? esc(s[key] || s.text) : soon()}</div>`).join("");
+}
+
+/* the "Explore further" sub-page: full case study and product toolkit */
+function renderCase(cu) {
+  const cs = cu.caseStudy;
+  $("case-title").textContent = cs.title;
+  $("case-sub").textContent = cs.sub;
+  $("case").innerHTML = steps(cs, "text");
+  $("case-teams").innerHTML = (cs.teams || []).length ? `<small>Five dashboards, one per team</small>` + cs.teams.map(t => `<span>${esc(t)}</span>`).join("") : "";
+  $("toolkit").innerHTML = cu.toolkit.map(t => `<div class="card skill"><span class="tag">${esc(t.tag)}</span><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p></div>`).join("");
+  carousel($("caseCar"), cs.allScreens || cs.screens, cs.title);   // the sub-page shows every screen
+  document.querySelectorAll('[data-link="linkedin"]').forEach(a => a.href = cu.linkedin);
+}
+
+/* inline screenshot carousel; clicking a screen opens it large */
+function carousel(el, screens, title) {
+  if (!el || !screens?.length) return;
+  el.innerHTML = screens.map((s, i) => `<figure class="cs${i ? "" : " on"}">${s.image
+      ? `<img src="${esc(s.image)}" alt="${esc(s.caption || "")}" loading="lazy">` : `<b>Screenshot coming soon</b>`}
+      <figcaption>${esc(s.caption || "")}</figcaption></figure>`).join("")
+    + (screens.length > 1 ? `<button class="nav prev" aria-label="Previous">‹</button><button class="nav next" aria-label="Next">›</button>
+      <div class="dots">${screens.map(() => "<button></button>").join("")}</div>` : "");
+  const figs = [...el.querySelectorAll("figure")], dots = [...el.querySelectorAll(".dots button")];
+  let idx = 0;
+  const show = i => { idx = (i + figs.length) % figs.length;
+    figs.forEach((f, j) => f.classList.toggle("on", j === idx)); dots.forEach((d, j) => d.classList.toggle("on", j === idx)); };
+  el.querySelector(".prev")?.addEventListener("click", () => show(idx - 1));
+  el.querySelector(".next")?.addEventListener("click", () => show(idx + 1));
+  dots.forEach((d, j) => { d.setAttribute("aria-label", "Screen " + (j + 1)); d.onclick = () => show(j); });
+  figs.forEach(f => f.querySelector("img")?.addEventListener("click", () => window.openGallery(title, screens, idx)));
+  show(0);
 }
 
 function fmtDate(iso) {
@@ -94,20 +140,51 @@ function initRail() {
   layout();
 }
 
-/* voyage log: click anywhere on a card; all close when the visitor leaves the section */
-function initLog() {
-  const stops = [...document.querySelectorAll(".stop")];
-  const set = (s, o) => { s.classList.toggle("open", o); s.setAttribute("aria-expanded", o); };
-  stops.forEach(s => {
-    s.addEventListener("click", () => set(s, !s.classList.contains("open")));
-    s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); s.click(); } });
+/* spotlight: changes every few seconds until the visitor picks one; pauses on hover and off-screen */
+function initSpotlight(items) {
+  const box = document.querySelector(".spot"), main = box.querySelector(".spot-main"), btns = [...box.querySelectorAll("[data-i]")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let idx = 0, auto = !still, hover = false, seen = false, timer;
+  const show = i => {
+    idx = (i + items.length) % items.length;
+    const g = items[idx];
+    main.classList.remove("in"); void main.offsetWidth;
+    main.querySelector(".n").textContent = g.n; main.querySelector(".l").textContent = g.l; main.querySelector(".w").textContent = g.w;
+    main.classList.add("in");
+    btns.forEach((b, j) => { b.classList.toggle("on", j === idx); b.setAttribute("aria-current", j === idx); });
+    main.classList.toggle("ticking", auto);
+    const list = box.querySelector(".spot-list");   // on phones the labels scroll sideways: keep the active one in view
+    if (list.scrollWidth > list.clientWidth) list.scrollTo({left: btns[idx].offsetLeft - 10, behavior: "smooth"});
+  };
+  const tick = () => { clearTimeout(timer); if (auto && !hover && seen) timer = setTimeout(() => { show(idx + 1); tick(); }, 5000); };
+  btns.forEach(b => b.onclick = () => { auto = false; clearTimeout(timer); show(+b.dataset.i); });
+  box.addEventListener("mouseenter", () => { hover = true; clearTimeout(timer); box.classList.add("paused"); });
+  box.addEventListener("mouseleave", () => { hover = false; box.classList.remove("paused"); if (auto) { show(idx); tick(); } });
+  new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen && auto) { show(idx); tick(); } else clearTimeout(timer); })).observe(box);
+  show(0);
+}
+
+/* ports + voyage log: clicking a port opens a drawer with every role held there; one port at a time */
+function initPorts(cv) {
+  const drawer = $("drawer"), btns = [...document.querySelectorAll("[data-port]")];
+  const close = () => { drawer.classList.remove("open"); btns.forEach(b => { b.setAttribute("aria-expanded", "false"); b.parentElement.classList.remove("sel"); }); };
+  btns.forEach(b => b.onclick = () => {
+    const was = b.getAttribute("aria-expanded") === "true";
+    close();
+    if (was) return;
+    const roles = cv.experience.filter(e => e.location.split(",")[0].trim() === b.dataset.port);
+    drawer.innerHTML = `<div>${roles.map(e => `<article class="role-card">
+        <header><b>${esc(e.title)}</b><span>${esc(e.company)}</span><time>${esc(e.dates)}</time></header>
+        <ul>${e.bullets.map(x => `<li>${esc(x)}</li>`).join("")}</ul></article>`).join("") || `<p class="soon">No roles logged here yet.</p>`}</div>`;
+    b.setAttribute("aria-expanded", "true"); b.parentElement.classList.add("sel");
+    drawer.classList.add("open");
   });
-  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) stops.forEach(s => set(s, false)); }))
-    .observe($("log-sec"));
+  // everything folds away again once the visitor scrolls past the route
+  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) close(); })).observe(document.querySelector(".route"));
 }
 
 /* screenshot carousel, shared by the case study and the side dives */
-function initGallery(cu) {
+function initGallery() {
   const dlg = $("voyage"), box = $("slides"), dots = dlg.querySelector(".dots");
   let slides = [], idx = 0;
   const show = i => {
@@ -115,7 +192,7 @@ function initGallery(cu) {
     slides.forEach((s, j) => s.classList.toggle("on", j === idx));
     [...dots.children].forEach((d, j) => d.classList.toggle("on", j === idx));
   };
-  const open = (title, screens) => {
+  const open = (title, screens, start = 0) => {
     box.querySelectorAll(".slide").forEach(s => s.remove()); dots.innerHTML = "";
     $("dlg-title").textContent = title;
     screens.forEach((s, i) => {
@@ -131,12 +208,9 @@ function initGallery(cu) {
     });
     slides = [...box.querySelectorAll(".slide")];
     dlg.classList.toggle("single", slides.length < 2);
-    show(0); dlg.showModal();
+    show(start); dlg.showModal();
   };
-  $("openVoyage").onclick = () => open("Voyage details · " + cu.caseStudy.title, cu.caseStudy.screens);
-  document.querySelectorAll("[data-dive]").forEach(b => b.onclick = () => {
-    const d = cu.sideDives[b.dataset.dive]; open(d.name, d.screens);
-  });
+  window.openGallery = open;
   dlg.querySelector(".x").onclick = () => dlg.close();
   dlg.querySelector(".prev").onclick = () => show(idx - 1);
   dlg.querySelector(".next").onclick = () => show(idx + 1);
@@ -158,7 +232,7 @@ function initContact(email) {
 
 /* the three bottom cards share one height; long ones get "View more" */
 function clampCards() {
-  const h = $("edu").scrollHeight;   // education sets the height; the others fit to it
+  const h = $("certs").scrollHeight;   // certificates set the height; the tools card fits to it
   document.querySelectorAll(".inst-body").forEach(b => b.style.maxHeight = h + "px");
   document.querySelectorAll(".inst").forEach(c => {
     const body = c.querySelector(".inst-body");
